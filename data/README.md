@@ -2,7 +2,7 @@
 
 One row per team and edition. The prepared table is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Use for non-commercial purposes with attribution and share adaptations under the same terms.
 
-- [Olympic Summer & Winter Games](https://www.kaggle.com/datasets/piterfm/olympic-games-medals-19862018) by piterfm, CC BY-NC-SA 4.0. Olympic results and hosts, 1960–2022. Each medalling result counts once, including team events. Later medal reallocations may differ from this snapshot.
+- [Olympic Summer & Winter Games](https://www.kaggle.com/datasets/piterfm/olympic-games-medals-19862018) by piterfm, CC BY-NC-SA 4.0. Olympic results identify recorded appearances and the host file supplies edition details. The medal table supplies awards for 1960–2022, including podiums missing from the results table. Team members sharing one event, delegation, team name and medal count once. Distinct teams and tied individual winners are retained. Later reallocations may differ from this snapshot.
 - [Football – FIFA World Cup](https://www.kaggle.com/datasets/piterfm/fifa-football-world-cup) by piterfm, CC BY-NC-SA 4.0. Matches and tournament summaries, 1962–2022. Highest round reached, with champions identified from the summary.
 - [GDP](https://datahub.io/core/gdp) and [population](https://datahub.io/core/population) from the World Bank via DataHub. Current US dollars and total residents, joined by country code and official edition year. Missing values are blank.
 - [Plotly world map](https://cdn.plot.ly/world_110m.json) cached for offline use. The map uses present-day outlines. Some small and historical delegations have no polygon.

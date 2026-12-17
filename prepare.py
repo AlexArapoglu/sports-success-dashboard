@@ -65,9 +65,25 @@ def olympics():
     with ZipFile(RAW / "olympics.zip") as z:
         games = pd.read_csv(z.open("olympic_hosts.csv"))
         results = pd.read_csv(z.open("olympic_results.csv"), keep_default_na=False)
+        medals = pd.read_csv(z.open("olympic_medals.csv"), keep_default_na=False)
     games = games[games.game_year.between(1960, 2022)]
     r = results.merge(games, left_on="slug_game", right_on="game_slug", validate="m:1")
-    # Use one result per entrant, including team events and genuine ties.
+    # Results identify appearances. The medal table also covers events omitted
+    # from results, including the men's surfing podium at Tokyo 2020.
+    medals = medals[medals.slug_game.isin(games.game_slug)]
+    team_key = ["slug_game","discipline_title","event_title","event_gender",
+                "country_3_letter_code","participant_title","medal_type"]
+    teams = medals[medals.participant_type == "GameTeam"]
+    individuals = medals[medals.participant_type == "Athlete"]
+    assert teams.participant_title.ne("").all() and len(teams)+len(individuals)==len(medals)
+    # Pairs can have two athlete rows. Distinct teams and individual ties count separately.
+    awards = pd.concat([individuals, teams.drop_duplicates(team_key)])
+    keys = ["slug_game","country_3_letter_code"]
+    counts = awards.groupby(keys + ["medal_type"]).size().unstack(fill_value=0)
+    assert counts.index.isin(r.set_index(keys).index).all()
+    r = r.sort_values("country_code",ascending=False).drop_duplicates(keys)
+    r = r.join(counts,on=keys,validate="1:1")
+
     codes = {}
     for row in r.drop_duplicates("country_3_letter_code").itertuples():
         ioc = row.country_3_letter_code
@@ -81,7 +97,8 @@ def olympics():
     r["host"] = r.game_location.map({s: hosts[s] if s in hosts else team(s)
                                       for s in games.game_location}) == r.code
     for medal in ["gold", "silver", "bronze"]:
-        r[medal] = (r.medal_type == medal.upper()).astype(int)
+        r[medal] = r[medal.upper()].fillna(0).astype(int)
+    assert r[["gold","silver","bronze"]].sum().sum() == len(awards)
     return (r.rename(columns={"game_year": "year", "game_season": "event"})
             .groupby(["year", "event", "code", "host"], as_index=False)
             [["gold", "silver", "bronze"]].sum())

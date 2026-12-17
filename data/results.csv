@@ -855,7 +855,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 1980,Winter,ESP,False,0.0,0.0,0.0,,232600556973.776,37491165.0,Spain,Europe
 1980,Winter,FIN,False,1.0,5.0,3.0,,53649984061.205,4779535.0,Finland,Europe
 1980,Winter,FRA,False,0.0,0.0,1.0,,694529183483.39,55274184.0,France,Europe
-1980,Winter,FRG,False,0.0,2.0,2.0,,,,West Germany,Europe
+1980,Winter,FRG,False,0.0,2.0,3.0,,,,West Germany,Europe
 1980,Winter,GBR,False,1.0,0.0,0.0,,564947710899.373,56314216.0,Great Britain,Europe
 1980,Winter,GDR,False,9.0,7.0,7.0,,,,East Germany,Europe
 1980,Winter,GRC,False,0.0,0.0,0.0,,56039256594.7242,9642505.0,Greece,Europe
@@ -2582,7 +2582,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2008,Summer,BWA,False,0.0,0.0,0.0,,10730829116.4105,1949970.0,Botswana,Africa
 2008,Summer,CAF,False,0.0,0.0,0.0,,1993407888.49838,4558984.0,Central African Republic,Africa
 2008,Summer,CAN,False,3.0,9.0,8.0,,1552993439550.14,33247298.0,Canada,North America
-2008,Summer,CHE,False,2.0,1.0,3.0,,574703945157.419,7647675.0,Switzerland,Europe
+2008,Summer,CHE,False,2.0,1.0,4.0,,574703945157.419,7647675.0,Switzerland,Europe
 2008,Summer,CHL,False,0.0,1.0,0.0,,179894594475.405,16838988.0,Chile,South America
 2008,Summer,CHN,True,48.0,22.0,30.0,,4667346414521.95,1324655000.0,China,Asia
 2008,Summer,CIV,False,0.0,0.0,0.0,,34078240293.2559,21514439.0,Côte d'Ivoire,Africa
@@ -2610,7 +2610,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2008,Summer,ETH,False,4.0,2.0,1.0,,27066912635.2228,85543668.0,Ethiopia,Africa
 2008,Summer,FIN,False,1.0,1.0,2.0,,285698662071.094,5313399.0,Finland,Europe
 2008,Summer,FJI,False,0.0,0.0,0.0,,3523185919.55826,903399.0,Fiji,Oceania
-2008,Summer,FRA,False,6.0,15.0,20.0,,2926802941585.86,64375116.0,France,Europe
+2008,Summer,FRA,False,7.0,16.0,20.0,,2926802941585.86,64375116.0,France,Europe
 2008,Summer,FSM,False,0.0,0.0,0.0,,261000000.0,108936.0,"Micronesia, Federated States of",Oceania
 2008,Summer,GAB,False,0.0,0.0,0.0,,15571348344.3379,1607175.0,Gabon,Africa
 2008,Summer,GBR,False,19.0,13.0,19.0,,2945251838235.29,61806995.0,Great Britain,Europe
@@ -2891,7 +2891,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2012,Summer,BTN,False,0.0,0.0,0.0,,1973387227.96519,717279.0,Bhutan,Asia
 2012,Summer,BWA,False,0.0,1.0,0.0,,13907464500.1489,2108617.0,Botswana,Africa
 2012,Summer,CAF,False,0.0,0.0,0.0,,2510126512.22831,4610848.0,Central African Republic,Africa
-2012,Summer,CAN,False,2.0,5.0,11.0,,1828359477071.97,34713395.0,Canada,North America
+2012,Summer,CAN,False,2.0,6.0,10.0,,1828359477071.97,34713395.0,Canada,North America
 2012,Summer,CHE,False,2.0,2.0,0.0,,697882536676.898,7996861.0,Switzerland,Europe
 2012,Summer,CHL,False,0.0,0.0,0.0,,267024782486.855,17519119.0,Chile,South America
 2012,Summer,CHN,False,38.0,31.0,22.0,,8673664713189.24,1354190000.0,China,Asia
@@ -2900,7 +2900,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2012,Summer,COD,False,0.0,0.0,0.0,,30029369928.7318,73254618.0,DR Congo,Africa
 2012,Summer,COG,False,0.0,0.0,0.0,,17692911296.3044,4740450.0,Congo,Africa
 2012,Summer,COK,False,0.0,0.0,0.0,,,,Cook Islands,Oceania
-2012,Summer,COL,False,1.0,3.0,4.0,,370691143018.039,45715810.0,Colombia,South America
+2012,Summer,COL,False,1.0,3.0,5.0,,370691143018.039,45715810.0,Colombia,South America
 2012,Summer,COM,False,0.0,0.0,0.0,,1015842906.66403,681630.0,Comoros,Africa
 2012,Summer,CPV,False,0.0,0.0,0.0,,1913081210.41411,511955.0,Cabo Verde,Africa
 2012,Summer,CRI,False,0.0,0.0,0.0,,47231655492.7812,4663934.0,Costa Rica,North America
@@ -2916,7 +2916,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2012,Summer,ECU,False,0.0,0.0,0.0,,87735048000.0,15572194.0,Ecuador,South America
 2012,Summer,EGY,False,0.0,3.0,1.0,,279116666666.667,93161001.0,Egypt,Africa
 2012,Summer,ERI,False,0.0,0.0,0.0,,,3036988.0,Eritrea,Africa
-2012,Summer,ESP,False,4.0,10.0,4.0,,1330994811670.31,46773055.0,Spain,Europe
+2012,Summer,ESP,False,4.0,10.0,6.0,,1330994811670.31,46773055.0,Spain,Europe
 2012,Summer,EST,False,0.0,1.0,1.0,,23237406116.3988,1322696.0,Estonia,Europe
 2012,Summer,ETH,False,3.0,2.0,2.0,,43310721414.0829,95798767.0,Ethiopia,Africa
 2012,Summer,FIN,False,0.0,2.0,1.0,,257443384492.969,5413971.0,Finland,Europe
@@ -2924,7 +2924,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2012,Summer,FRA,False,11.0,11.0,13.0,,2683007095787.23,65657659.0,France,Europe
 2012,Summer,FSM,False,0.0,0.0,0.0,,324000000.0,107890.0,"Micronesia, Federated States of",Oceania
 2012,Summer,GAB,False,0.0,1.0,0.0,,17170464016.0593,1846889.0,Gabon,Africa
-2012,Summer,GBR,True,29.0,17.0,19.0,,2719715961539.83,63711000.0,Great Britain,Europe
+2012,Summer,GBR,True,29.0,18.0,18.0,,2719715961539.83,63711000.0,Great Britain,Europe
 2012,Summer,GEO,False,1.0,2.0,3.0,,16894392033.2256,3728874.0,Georgia,Asia
 2012,Summer,GHA,False,0.0,0.0,0.0,,41271701060.954,26734268.0,Ghana,Africa
 2012,Summer,GIN,False,0.0,0.0,0.0,,7638044556.84656,10921581.0,Guinea,Africa
@@ -2951,7 +2951,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2012,Summer,JAM,False,4.0,5.0,3.0,,14807086555.5283,2772430.0,Jamaica,North America
 2012,Summer,JOR,False,0.0,0.0,0.0,,34854017887.3239,7587127.0,Jordan,Asia
 2012,Summer,JPN,False,7.0,14.0,17.0,,6333803928787.76,127629000.0,Japan,Asia
-2012,Summer,KAZ,False,3.0,1.0,7.0,,207998568865.789,17306106.0,Kazakhstan,Asia
+2012,Summer,KAZ,False,3.0,2.0,6.0,,207998568865.789,17306106.0,Kazakhstan,Asia
 2012,Summer,KEN,False,2.0,4.0,6.0,,56396704671.5777,43888303.0,Kenya,Africa
 2012,Summer,KGZ,False,0.0,0.0,0.0,,6605142884.36215,5652076.0,Kyrgyzstan,Asia
 2012,Summer,KHM,False,0.0,0.0,0.0,,17826536699.8016,14945085.0,Cambodia,Asia
@@ -3005,13 +3005,13 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2012,Summer,PNG,False,0.0,0.0,0.0,,21295168665.7247,8081390.0,Papua New Guinea,Oceania
 2012,Summer,POL,False,3.0,1.0,7.0,,498148649702.66,38063164.0,Poland,Europe
 2012,Summer,PRI,False,0.0,1.0,1.0,,101564800000.0,3661045.0,Puerto Rico,North America
-2012,Summer,PRK,False,4.0,0.0,2.0,,,25211728.0,North Korea,Asia
+2012,Summer,PRK,False,4.0,0.0,3.0,,,25211728.0,North Korea,Asia
 2012,Summer,PRT,False,0.0,1.0,0.0,,216536676771.973,10514844.0,Portugal,Europe
 2012,Summer,PRY,False,0.0,0.0,0.0,,33271921136.315,5897008.0,Paraguay,South America
 2012,Summer,PSE,False,0.0,0.0,0.0,,12208400000.0,3979998.0,"Palestine, State of",Asia
-2012,Summer,QAT,False,0.0,0.0,2.0,,186833502362.637,1722438.0,Qatar,Asia
-2012,Summer,ROU,False,2.0,5.0,2.0,,179117323107.087,20058035.0,Romania,Europe
-2012,Summer,RUS,False,20.0,19.0,28.0,,2208293553878.42,143378447.0,Russia,Europe
+2012,Summer,QAT,False,0.0,1.0,1.0,,186833502362.637,1722438.0,Qatar,Asia
+2012,Summer,ROU,False,2.0,4.0,1.0,,179117323107.087,20058035.0,Romania,Europe
+2012,Summer,RUS,False,20.0,20.0,27.0,,2208293553878.42,143378447.0,Russia,Europe
 2012,Summer,RWA,False,0.0,0.0,0.0,,7556673275.95438,10829901.0,Rwanda,Africa
 2012,Summer,SAU,False,0.0,0.0,1.0,,751921333333.333,26168861.0,Saudi Arabia,Asia
 2012,Summer,SDN,False,0.0,0.0,0.0,,37632919966.6667,36923178.0,Sudan,Africa
@@ -3044,7 +3044,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2012,Summer,UGA,False,1.0,0.0,0.0,,27305915910.7877,34337438.0,Uganda,Africa
 2012,Summer,UKR,False,5.0,4.0,10.0,,182591753827.949,46210056.0,Ukraine,Europe
 2012,Summer,URY,False,0.0,0.0,0.0,,54232266358.7811,3335401.0,Uruguay,South America
-2012,Summer,USA,False,46.0,28.0,30.0,,16253970000000.0,314339099.0,United States,North America
+2012,Summer,USA,False,47.0,27.0,30.0,,16253970000000.0,314339099.0,United States,North America
 2012,Summer,UZB,False,0.0,0.0,2.0,,75318846931.3239,29261903.0,Uzbekistan,Asia
 2012,Summer,VCT,False,0.0,0.0,0.0,,730032592.592593,108736.0,Saint Vincent and the Grenadines,North America
 2012,Summer,VEN,False,1.0,0.0,0.0,,371846610182.327,29553826.0,Venezuela,South America
@@ -3511,7 +3511,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2020,Summer,ARM,False,0.0,2.0,2.0,,12641698583.2152,2961500.0,Armenia,Asia
 2020,Summer,ASM,False,0.0,0.0,0.0,,721000000.0,49761.0,American Samoa,Oceania
 2020,Summer,ATG,False,0.0,0.0,0.0,,1411637037.03704,91846.0,Antigua and Barbuda,North America
-2020,Summer,AUS,False,17.0,7.0,21.0,,1333336461648.09,25649248.0,Australia,Oceania
+2020,Summer,AUS,False,17.0,7.0,22.0,,1333336461648.09,25649248.0,Australia,Oceania
 2020,Summer,AUT,False,1.0,1.0,5.0,,434397601557.696,8916864.0,Austria,Europe
 2020,Summer,AZE,False,0.0,3.0,4.0,,42693000000.0,10093121.0,Azerbaijan,Asia
 2020,Summer,BDI,False,0.0,0.0,0.0,,3188355943.63513,12617036.0,Burundi,Africa
@@ -3527,7 +3527,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2020,Summer,BLZ,False,0.0,0.0,0.0,,2047284600.0,390812.0,Belize,North America
 2020,Summer,BMU,False,1.0,0.0,0.0,,6887364000.0,64382.0,Bermuda,North America
 2020,Summer,BOL,False,0.0,0.0,0.0,,42313784081.042,11816299.0,Bolivia,South America
-2020,Summer,BRA,False,6.0,6.0,8.0,,1476107231310.49,208660842.0,Brazil,South America
+2020,Summer,BRA,False,7.0,6.0,8.0,,1476107231310.49,208660842.0,Brazil,South America
 2020,Summer,BTN,False,0.0,0.0,0.0,,2457604333.90927,770006.0,Bhutan,Asia
 2020,Summer,BWA,False,0.0,0.0,1.0,,14960251607.8135,2365894.0,Botswana,Africa
 2020,Summer,CAN,False,7.0,6.0,11.0,,1655686966881.99,38028638.0,Canada,North America
@@ -3588,7 +3588,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2020,Summer,ITA,False,10.0,10.0,20.0,,1907481094079.23,59438851.0,Italy,Europe
 2020,Summer,JAM,False,4.0,1.0,4.0,,15000214216.2439,2830739.0,Jamaica,North America
 2020,Summer,JOR,False,0.0,1.0,1.0,,47931770985.9155,10865228.0,Jordan,Asia
-2020,Summer,JPN,True,27.0,13.0,17.0,,5189197543645.38,126261000.0,Japan,Asia
+2020,Summer,JPN,True,27.0,14.0,17.0,,5189197543645.38,126261000.0,Japan,Asia
 2020,Summer,KAZ,False,0.0,0.0,8.0,,171082365861.423,19482117.0,Kazakhstan,Asia
 2020,Summer,KEN,False,4.0,4.0,2.0,,100657505750.545,52217334.0,Kenya,Africa
 2020,Summer,KGZ,False,0.0,2.0,1.0,,8270468614.24051,6726596.0,Kyrgyzstan,Asia
@@ -3643,7 +3643,7 @@ year,event,code,host,gold,silver,bronze,stage,gdp,population,country,region
 2020,Summer,PRY,False,0.0,0.0,0.0,,35432178068.1814,6603739.0,Paraguay,South America
 2020,Summer,PSE,False,0.0,0.0,0.0,,15531700000.0,4803269.0,"Palestine, State of",Asia
 2020,Summer,QAT,False,2.0,0.0,1.0,,144411363351.648,2794148.0,Qatar,Asia
-2020,Summer,ROC,False,20.0,28.0,22.0,,,,ROC,Europe
+2020,Summer,ROC,False,20.0,28.0,23.0,,,,ROC,Europe
 2020,Summer,ROU,False,1.0,3.0,0.0,,250624575871.819,19265250.0,Romania,Europe
 2020,Summer,RWA,False,0.0,0.0,0.0,,10487146253.4025,13065837.0,Rwanda,Africa
 2020,Summer,SAU,False,0.0,1.0,0.0,,767951200000.0,31552510.0,Saudi Arabia,Asia
