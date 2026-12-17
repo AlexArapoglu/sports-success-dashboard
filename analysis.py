@@ -74,7 +74,7 @@ def rank(s):
     return s.rank(ascending=False, method="min").astype(int)
 
 
-def findings():
+def findings(with_tables=False):
     """Full-study answers are independent of exploratory chart filters."""
     d = score(DATA)
     table = standings(d)
@@ -84,17 +84,21 @@ def findings():
     winner = after.idxmin()
     leaders = ", ".join(f"{n} ({v:.1f})" for n, v in top.items())
     answers = [("Who leads overall?",
-        f"{leaders} lead the combined index out of 100. On the matched sample, {winner} leads after accounting for GDP and population.",
+        f"{leaders} lead the combined index out of 100. The {winner} also leads after comparison with peers by GDP and population.",
         f"The index gives each competition one third of the weight. The adjusted comparison uses {len(adjusted)} teams with at least 12 matched appearances. See question 3 for the change in rank.")]
 
     ranks = table[EVENTS].where(table[EVENTS] > 0).rank(ascending=False, method="min")
     broad = ranks.max(axis=1, skipna=False).idxmin()
-    specialist = table[table[EVENTS].fillna(0).gt(0).sum(axis=1) == 1].index[0]
-    event = table.loc[specialist, EVENTS].idxmax()
+    complete = table[EVENTS].dropna()
+    leaders_by_event = complete.idxmax()
+    specialists = leaders_by_event[["Winter","World Cup"]]
+    concentration = complete.div(complete.sum(axis=1),axis=0) * 100
+    examples = [f"{name} earns {concentration.at[name,e]:.0f}% of its points in {e}"
+                for e,name in specialists.items()]
     answers.append(("Who excels across competitions, and who specialises?",
         f"{broad} ranks " + ", ".join(f"#{int(ranks.loc[broad, e])} in {e}" for e in EVENTS)
-        + f". {specialist} scores only in {event}, where it ranks #{int(ranks.loc[specialist, event])}.",
-        "The all-rounder has the best worst rank across all three competitions. The specialist has the highest combined score among teams with positive results in just one competition."))
+        + ". " + ". ".join(examples) + ".",
+        "We compare teams that appeared in all three competitions. The all-round leader has the best of the teams’ lowest ranks. The Winter and World Cup leaders illustrate how success can concentrate in one competition."))
 
     early, late = d[d.year <= 1969], d[d.year >= 2010]
     def shares(g):
@@ -111,7 +115,7 @@ def findings():
     move = before - after
     rise, fall = move.idxmax(), move.idxmin()
     answers.append(("How do GDP and population change the ranking?",
-        f"{winner} moves from #{before[winner]} to #1. {rise} rises from #{before[rise]} to #{after[rise]}, while {fall} drops from #{before[fall]} to #{after[fall]}.",
+        f"The {winner} moves from #{before[winner]} to #1. {rise} rises from #{before[rise]} to #{after[rise]}, while {fall} drops from #{before[fall]} to #{after[fall]}.",
         f"Both rankings use the same {int(adjusted.n.sum()):,} appearances by {len(adjusted)} teams with at least 12 matches to both indicators. We compare average appearance score with average points above the five closest teams in the same edition by distance in log GDP and log population. The five nearest teams may still be very different. This measures association, not causation."))
 
     h = hosts(d)
@@ -123,10 +127,10 @@ def findings():
     hits = (decades.rank(method="min", ascending=False) <= 10).sum(axis=1)
     enduring = ", ".join(hits[hits == hits.max()].index[:3])
     brief = decades.loc[(hits == 1) & (decades.count(axis=1) >= 4)].max(axis=1).idxmax()
-    peak = decades.loc[brief].idxmax()
+    peak = decades.rank(method="min", ascending=False).loc[brief].idxmin()
     answers.append(("Which teams stayed near the top?",
         f"The {enduring} made the top ten in {hits.max()} of {len(decades.columns)} decades. {brief} reached the top ten only in the {peak}s.",
-        "Each decade has its own combined ranking. The 2020s include only 2020–22. Short-lived delegations can have brief peaks because of changes in national identity."))
+        "Each decade has its own combined ranking. The 2020s include only 2020–22. We chose the strongest single-decade peak among teams appearing in at least four decades. The table shows ranks."))
 
     first, last = standings(early).score, standings(late).score
     delta = (last - first).dropna()
@@ -149,4 +153,32 @@ def findings():
         f"GDP has its strongest rank association in {strongest}. Mean correlations for GDP and population respectively are "
         + " · ".join(f"{e} {pairs[e][0]:+.2f} / {pairs[e][1]:+.2f}" for e in EVENTS) + ".",
         "We rank matched teams within each edition, compute Spearman correlations, then average the coefficients within each competition. Values closer to +1 indicate a stronger positive relationship. The World Cup sample covers only teams that qualified for the tournament."))
-    return answers
+    if not with_tables:
+        return answers
+
+    # Short evidence tables for the presentation. Each uses the same figures as the answer.
+    def display(frame, label="Team"):
+        return frame.rename_axis(label).reset_index().round(2).fillna("—")
+
+    comparison = pd.DataFrame({"Before": before, "After": after, "Above peers": adjusted.residual,
+                               "Appearances": adjusted.n}).sort_values("After")
+    focus = list(dict.fromkeys([*comparison.head(8).index, rise, fall]))
+    changes = pd.DataFrame({"1960s":first,"2010–22":last,"Change":delta}).dropna().sort_values("Change")
+    medals_table = pd.DataFrame({"Gold":rank(gold), "All medals":rank(medals),
+                                 "Weighted":rank(table.score), "Cup only":rank(table["World Cup"].fillna(0)).where(table["World Cup"].notna())})
+    host_table = h.groupby("event").agg(Cases=("year","size"),
+        Higher=("difference",lambda s:int((s>0).sum())), Difference=("difference","mean"))
+    decade_ranks = decades.rank(method="min",ascending=False)
+    peak_names = list(dict.fromkeys([*hits.nlargest(7).index,brief]))
+    peak_table = decade_ranks.loc[peak_names].rename(columns=lambda k:str(k)+"s")
+    return answers, [
+        display(table.head(12).rename(columns={"score":"Combined"})),
+        display(complete.loc[[broad,*specialists.values]]),
+        display(pd.DataFrame({"1960s %":a,"2010–22 %":b,"Change (pp)":change}),"Region"),
+        display(comparison.loc[focus]),
+        display(host_table,"Competition"),
+        display(peak_table),
+        display(pd.concat([changes.tail(5).iloc[::-1],changes.head(5)])),
+        display(medals_table.loc[medals.head(15).index]),
+        display(pd.DataFrame.from_dict(pairs,orient="index",columns=["GDP ρ","Population ρ"]),"Competition")
+    ]

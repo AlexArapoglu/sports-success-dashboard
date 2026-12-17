@@ -58,6 +58,12 @@ dialog::backdrop {background:#112e416b}
 dialog h3 {font-size:16px;margin:18px 0 6px;color:var(--accent)}
 dialog p {margin-bottom:9px}
 dialog small,.intro {font-size:13px;color:var(--muted)}
+summary {cursor:pointer;color:var(--accent);font-weight:600;font-size:13px;margin:10px 0 4px}
+.table-box {overflow-x:auto}
+table {width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td {padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child {text-align:left}
+th {background:#e4f1ef}
 article {padding:0 0 16px;border-bottom:1px solid var(--line)}
 .question {font-weight:650;font-size:18px}
 .links {flex-wrap:wrap;gap:16px}

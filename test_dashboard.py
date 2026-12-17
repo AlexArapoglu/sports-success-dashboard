@@ -40,10 +40,14 @@ class StudyTests(unittest.TestCase):
 
     def test_questions(self):
         d = score(DATA)
-        self.assertEqual(len(findings()), 9)
+        answers, figures = findings(with_tables=True)
+        self.assertEqual(len(answers), 9)
+        self.assertEqual(len(figures), 9)
+        self.assertIn("2000s", answers[5][1])
+        self.assertEqual(figures[5].set_index("Team").at["Australia","2000s"],10)
         self.assertEqual(standings(d).index[0], "United States")
         self.assertEqual(len(hosts(d)),47)
-        self.assertEqual(len(context(d).query("n >= 12 and residual > 0")) > 0, True)
+        self.assertGreater(len(context(d).query("n >= 12 and residual > 0")),0)
         self.assertNotIn("Soviet Union", context(d).index)
 
     def test_views(self):

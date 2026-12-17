@@ -11,7 +11,7 @@ from analysis import DATA, EVENTS, METRICS, ROOT, findings, score, standings
 
 app = Dash(__name__, title="Sporting success", assets_folder=str(ROOT / "assets"),
            update_title=None, serve_locally=True)
-QUESTIONS = findings()
+QUESTIONS, TABLES = findings(with_tables=True)
 NAMES = sorted(DATA.country.unique())
 CONFIG = {"displayModeBar": False, "responsive": True, "scrollZoom": False,
           "topojsonURL": "/assets/"}
@@ -33,6 +33,18 @@ def field(name, component):
 def dialog(name, title, content):
     return html.Dialog([html.Div([html.H2(title), html.Button("×", className="close",
         **{"aria-label":"Close"})], className="dialog-top"), *content], id=name)
+
+
+def evidence(i):
+    frame = TABLES[i]
+    def fmt(x):
+        return f"{x:g}" if isinstance(x,float) else str(x)
+    return html.Details([html.Summary("Show figures"),
+        html.Div(html.Table([
+            html.Thead(html.Tr([html.Th(k) for k in frame.columns])),
+            html.Tbody([html.Tr([html.Td(fmt(x)) for x in row])
+                        for row in frame.itertuples(index=False,name=None)])
+        ]),className="table-box")])
 
 
 def methods():
@@ -92,7 +104,7 @@ app.layout = html.Main([
         html.P("Which countries are particularly successful in major sporting events?",className="question"),
         html.P("Full study · 1960–2022 · All three competitions · Medal points unless specified. These answers stay fixed while you explore the charts.",className="intro"),
         *[html.Article([html.H3(("Main question" if i==0 else f"{i:02}")+"   ·   "+q),
-                        html.P(answer),html.Small(note)]) for i,(q,answer,note) in enumerate(QUESTIONS)]]),
+                        html.P(answer),html.Small(note),evidence(i)]) for i,(q,answer,note) in enumerate(QUESTIONS)]]),
     dialog("methods","How it works",methods())
 ])
 
