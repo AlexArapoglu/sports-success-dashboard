@@ -3,11 +3,11 @@ import plotly.graph_objects as go
 import pandas as pd
 from analysis import standings, correlations, EVENTS
 
-INK = "#2d4056"
-BLUE = "#345f91"
-GRID = "#e6eaee"
-PALETTE = [BLUE, "#b96032", "#287d73", "#7d4bac", "#bc356a", "#82701b"]
-SCALE = [[0, "#ecf1f6"], [.25, "#b3cde4"], [.55, "#6693bc"], [1, "#284f7b"]]
+INK = "#353e47"
+ACCENT = "#b65e2f"
+GRID = "#e8e9ea"
+PALETTE = [ACCENT, "#4d6e88", "#547b6f", "#756381", "#a15364", "#897638"]
+SCALE = [[0, "#faf1e7"], [.25, "#ebc8a9"], [.55, "#d78d59"], [1, "#92421d"]]
 
 
 def base(fig, left=36, bottom=29):
@@ -40,7 +40,7 @@ def world(d, table, picked):
     if picked:
         fig.add_choropleth(locations=iso.reindex(picked), z=table.loc[picked,"score"],
                            text=picked, colorscale=SCALE, zmin=0,zmax=max(1,table.score.max()),
-                           marker_line_color="#e07b37",marker_line_width=2,showscale=False,
+                           marker_line_color="#463328",marker_line_width=2,showscale=False,
                            hovertemplate="%{text}<br>Index  %{z:.1f}<extra></extra>")
     base(fig, 1, 0)
     fig.update_layout(margin=dict(l=0,r=0,b=0,t=0))
@@ -64,7 +64,7 @@ def ranking(d, table, picked, colors):
     fig = go.Figure(go.Bar(
         x=t.score, y=t.index, orientation="h", text=t.score.map("{:.1f}".format),
         textposition="outside", textfont_size=12, cliponaxis=False,
-        marker_color=[colors.get(n, "#a5bdd6") for n in t.index],
+        marker_color=[colors.get(n, "#dfb798") for n in t.index],
         customdata=details,hovertemplate="%{y}<br>Index  %{x:.2f}<br>%{customdata}<extra></extra>"))
     base(fig, max(86, 7*max(map(len,t.index))+10), 4)
     fig.update_layout(bargap=.38)
@@ -99,7 +99,7 @@ def scatter(d, field, colors):
         fig.add_scatter(
             mode="markers", x=g.x, y=g.y, text=g.index, customdata=g.n,
             marker=dict(size=10 if highlighted else 7, opacity=1 if highlighted else .64,
-                        color=[colors.get(n,"#739ec5") for n in g.index],
+                        color=[colors.get(n,"#c88a5c") for n in g.index],
                         line=dict(width=.7,color="white")),
             hovertemplate="%{text}<br>Mean score  %{y:.1f}<br>" +
                 ("GDP  $%{x:.3s}" if field=="gdp" else "Population  %{x:.3s}") +
