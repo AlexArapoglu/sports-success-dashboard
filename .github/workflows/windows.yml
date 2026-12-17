@@ -13,7 +13,6 @@ permissions:
   contents: read
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'Set up Windows build'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
