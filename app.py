@@ -11,6 +11,7 @@ from analysis import DATA, EVENTS, METRICS, ROOT, findings, score, standings
 
 app = Dash(__name__, title="Sporting success", assets_folder=str(ROOT / "assets"),
            update_title=None, serve_locally=True)
+app.index_string = app.index_string.replace("<head>", '<head><link rel="preload" href="/assets/SourceSans3.ttf" as="font" type="font/ttf" crossorigin>')
 QUESTIONS, TABLES = findings(with_tables=True)
 NAMES = sorted(DATA.country.unique())
 CONFIG = {"displayModeBar": False, "responsive": True, "scrollZoom": False,
@@ -57,26 +58,25 @@ def methods():
         html.P("Historical delegations stay separate. The map uses present-day outlines and omits teams without matching shapes. Great Britain uses UK indicators. England, Wales, Scotland and Northern Ireland remain separate football teams. Tokyo uses its official 2020 edition year. Decades include only years in the selected range."),
         html.H3("Reading the scatterplots"),
         html.P("Each dot shows one team's mean appearance score and mean indicator across the same matched editions. GDP is in current US dollars. Both horizontal axes are logarithmic. Coloured dots highlight the comparison teams. The other dots remain as context."),
-        html.P("ρ is the mean within-edition Spearman rank correlation for the selected period and competitions, rather than a fit to the averaged dots. Missing indicators are excluded. Results describe associations. No adjustment establishes cause and effect."),
+        html.P("Mean ρ by edition measures how closely the teams’ ranks align within each edition, averaged across the selected editions. Selecting teams highlights their dots and keeps the full comparison group. Missing indicators are excluded. Results describe associations. No adjustment establishes cause and effect."),
         html.H3("Sources and credits"),
-        html.P("Olympic event results and hosts, and World Cup matches and standings by piterfm on Kaggle. Adapted under CC BY-NC-SA 4.0. Population and GDP come from the World Bank via DataHub. The files are included locally."),
+        html.P("Olympic event results and hosts, and World Cup matches and standings by piterfm on Kaggle. Population and GDP come from the World Bank via DataHub. The files are included locally."),
         html.Div([html.A(label, href=url, target="_blank", rel="noopener noreferrer")
                   for label,url in [
                       ("Olympics", "https://www.kaggle.com/datasets/piterfm/olympic-games-medals-19862018"),
                       ("World Cup", "https://www.kaggle.com/datasets/piterfm/fifa-football-world-cup"),
-                      ("GDP", "https://datahub.io/core/gdp"), ("Population", "https://datahub.io/core/population"),
-                      ("Licence", "https://creativecommons.org/licenses/by-nc-sa/4.0/")]],className="links")]
+                      ("GDP", "https://datahub.io/core/gdp"), ("Population", "https://datahub.io/core/population")]],className="links")]
 
 
 app.layout = html.Main([
     html.Header([
         html.Img(src="/assets/mark.svg", alt=""),
-        html.Div([html.H1("Sporting success"), html.Div(id="scope",className="scope")]),
+        html.H1("Sporting success"), html.Div(id="scope",className="scope"),
         html.Div([html.Button("How it works", id="show-methods"),
-                  html.Button("Research findings ↗",id="show-findings",className="primary")],
+                  html.Button("Research findings",id="show-findings",className="primary")],
                  className="actions")]),
     html.Div([
-        field("Period", html.Div([html.Strong("1960 – 2022", id="period-label"),
+        field("Year range", html.Div([html.Strong("1960 – 2022", id="period-label"),
             dcc.RangeSlider(1960,2022,1,value=[1960,2022],marks=None,allowCross=False,
                             id="period",tooltip={"placement":"bottom"})],className="years")),
         field("Competition", dcc.Dropdown(
@@ -85,21 +85,17 @@ app.layout = html.Main([
             "All",id="event",clearable=False,searchable=False)),
         field("Olympic scoring", dcc.Dropdown(METRICS,"points",id="metric",
                                               clearable=False,searchable=False)),
-        field("Compare up to 6 teams", dcc.Dropdown(NAMES,[],multi=True,id="teams",
-              placeholder="All teams", optionHeight=40)),
-        html.Button("↺  Reset", id="reset")], className="filters"),
+        field("Compare teams", dcc.Dropdown(NAMES,[],multi=True,id="teams",
+              placeholder="Select up to 6 teams", optionHeight=40)),
+        html.Button("Reset filters", id="reset")], className="filters"),
     html.Div([
-        panel("map","World overview","Select countries · Present-day borders only"),
-        panel("ranking","Team ranking","Select a bar · Hover for raw results"),
+        panel("map","World map","Select a country to compare teams"),
+        panel("ranking","Team ranking","Select a bar or hover for results"),
         panel("trend","Performance by decade",[]),
-        panel("gdp","GDP and success","Mean score vs GDP in current USD · Log scale"),
-        panel("population","Population and success","Mean score vs population · Log scale"),
-        panel("split","Competition profile","Index by competition · Blank means no appearance"),
+        panel("gdp","GDP and success","Mean score by team · GDP in current USD, log scale"),
+        panel("population","Population and success","Mean score by team · Population, log scale"),
+        panel("split","Competition profile","Blank cells indicate no recorded appearance"),
     ], className="grid"),
-    html.Div([html.Span("Study finding",className="eyebrow"),
-              html.Div(id="spotlight"), html.Button("‹",id="back",**{"aria-label":"Previous finding"}),
-              html.Span(id="page"),html.Button("›",id="next",**{"aria-label":"Next finding"})],
-             className="insight"),
     dialog("findings","Research findings",[
         html.P("Which countries are particularly successful in major sporting events?",className="question"),
         html.P("Full study · 1960–2022 · All three competitions · Medal points unless specified. These answers stay fixed while you explore the charts.",className="intro"),
@@ -107,13 +103,6 @@ app.layout = html.Main([
                         html.P(answer),html.Small(note),evidence(i)]) for i,(q,answer,note) in enumerate(QUESTIONS)]]),
     dialog("methods","How it works",methods())
 ])
-
-
-@app.callback(Output("spotlight","children"), Output("page","children"),
-              Input("next","n_clicks"),Input("back","n_clicks"))
-def cycle(forward,back):
-    i = ((forward or 0) - (back or 0)) % len(QUESTIONS)
-    return QUESTIONS[i][1], f"{i+1} / {len(QUESTIONS)}"
 
 
 @app.callback(Output("teams","value"),Output("period","value"),Output("event","value"),
@@ -172,14 +161,14 @@ def update(period,event,metric,teams):
     return [charts.world(d,table,active),charts.ranking(d,table,active,colors),
             charts.trends(d,colors),gdp,pop,charts.heatmap(table,active),
             html.Span([0,html.I(),f"{table.score.max():.1f}"],className="scale"),
-            "Index / 100","Index / 100",g_tag,p_tag,
+            "Index (0–100)","Index (0–100)",g_tag,p_tag,
             "Selected" if active else f"Top {min(8,len(table))}",key]+tail
 
 
 def self_test():
     client = app.server.test_client()
     for path in ["/","/_dash-layout","/_dash-dependencies","/assets/world_110m.json",
-                 "/assets/style.css","/assets/mark.svg","/assets/dialog.js"]:
+                 "/assets/style.css","/assets/SourceSans3.ttf","/assets/mark.svg","/assets/dialog.js"]:
         assert client.get(path).status_code == 200, path
     for event in ["All"]+EVENTS:
         results = update([1960,2022],event,"points",[])
