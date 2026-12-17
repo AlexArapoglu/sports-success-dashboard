@@ -25,6 +25,23 @@ class StudyTests(unittest.TestCase):
         self.assertTrue(d.query("code == 'URS'").gdp.isna().all())
         self.assertTrue(d.query("code == 'ENG'").population.isna().all())
 
+    def test_medal_source_and_ties(self):
+        self.assertEqual(DATA[["gold","silver","bronze"]].sum().tolist(),[4977,4957,5413])
+        self.assertEqual(DATA.query("year == 2020 and code == 'BRA'").gold.item(),7)
+        self.assertEqual(DATA.query("year == 1992 and code == 'KOR' and event == 'Summer'").bronze.item(),12)
+        self.assertEqual(DATA.query("year == 2012 and code == 'USA'").gold.item(),47)
+
+    def test_correlations(self):
+        from analysis import correlations
+        # The two editions have opposite rankings and unequal sample sizes.
+        g = pd.DataFrame({"year":[2000]*5 + [2004]*6, "event":"Summer",
+                          "gdp":[1,2,2,4,5,1,2,3,4,5,6],
+                          "score":[1,2,2,4,5,6,5,4,3,2,1]})
+        self.assertAlmostEqual(correlations(g,"gdp"),0)
+        self.assertIsNone(correlations(g.head(4),"gdp"))
+        self.assertAlmostEqual(correlations(score(DATA),"gdp"),.47059,places=5)
+        self.assertAlmostEqual(correlations(score(DATA),"population"),.29319,places=5)
+
     def test_scoring(self):
         for metric in METRICS:
             d = score(DATA, metric)

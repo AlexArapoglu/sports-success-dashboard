@@ -22,6 +22,9 @@ def check():
         page.wait_for_selector("#ranking .barlayer path")
         assert page.locator(".panel .js-plotly-plot").count() == 6
         assert page.evaluate("document.documentElement.scrollHeight <= innerHeight")
+        assert page.locator("#spotlight").count() == 0
+        assert page.evaluate("""document.fonts.check('16px "Source Sans 3"')""")
+        assert "Mean ρ by edition" in page.locator("#gdp-tag").inner_text()
         page.locator("#show-findings").click()
         assert page.locator("dialog[open] article").count() == 9
         page.locator("summary").first.click()
