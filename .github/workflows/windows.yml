@@ -1,0 +1,31 @@
+name: Windows dashboard
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**.py'
+      - 'assets/**'
+      - 'data/**'
+      - 'requirements.txt'
+      - 'build.ps1'
+      - '.github/workflows/windows.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message != 'Set up Windows build'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt pyinstaller==6.17.0
+      - run: python -m unittest -v
+      - run: ./build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SportsDashboard
+          path: dist/SportsDashboard.exe
+          if-no-files-found: error
