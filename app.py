@@ -152,8 +152,10 @@ def update(period,event,metric,teams):
         return [charts.empty(msg) for _ in VIEWS]+[""]*6+["Try a wider selection"]+tail
     table = standings(d)
     names = active or list(table.head(3).index)
-    colors = dict(zip(names,charts.PALETTE))
-    key = [html.Span(n,style={"--color":c}) for n,c in colors.items()]
+    # Reserve the same colour for a selection even when an edition has no result for it.
+    slots = dict(zip(teams or names, charts.PALETTE))
+    colors = {n:slots[n] for n in names}
+    key = [html.Span(n, className=charts.SYMBOLS[c], style={"--color":c}) for n,c in colors.items()]
     if teams and len(active)<len(teams):
         key.append(html.Small(f"{len(teams)-len(active)} without results"))
     gdp,g_tag = charts.scatter(d,"gdp",colors)

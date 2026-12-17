@@ -4,9 +4,10 @@ import pandas as pd
 from analysis import standings, correlations, EVENTS
 
 INK = "#353e47"
-ACCENT = "#b65e2f"
+ACCENT = "#c25814"
 GRID = "#e8e9ea"
-PALETTE = [ACCENT, "#4d6e88", "#547b6f", "#756381", "#a15364", "#897638"]
+PALETTE = [ACCENT, "#2254a3", "#008567", "#7849b4", "#c72d62", "#947400"]
+SYMBOLS = dict(zip(PALETTE, ["circle", "square", "diamond", "triangle-up", "cross", "x"]))
 SCALE = [[0, "#faf1e7"], [.25, "#ebc8a9"], [.55, "#d78d59"], [1, "#92421d"]]
 
 
@@ -76,10 +77,18 @@ def ranking(d, table, picked, colors):
 def trends(d, colors):
     fig = base(go.Figure(), 31, 26)
     series = pd.DataFrame({decade: standings(g).score for decade,g in d.groupby("decade")})
-    for name,color in colors.items():
+    # Draw a larger marker underneath each tie without moving the data points.
+    selected = series.loc[list(colors)]
+    for i,(name,color) in enumerate(colors.items()):
+        overlaps = selected.iloc[i+1:].eq(selected.loc[name], axis="columns").sum(axis=0)
+        sizes = 8 + overlaps.clip(upper=2) * 6
         fig.add_scatter(x=[f"{y}s" for y in series.columns], y=series.loc[name], name=name,
-                        mode="markers+lines", marker_size=6, line=dict(width=2.3,color=color),
-                        hovertemplate=name+"<br>%{x} · %{y:.1f}<extra></extra>")
+                        mode="markers+lines", line=dict(width=2.4,color=color),
+                        marker=dict(symbol=SYMBOLS[color],size=sizes.tolist(),color=color,opacity=1,
+                                    line=dict(width=1,color="white")),
+                        hovertemplate=name+" · %{y:.1f}<extra></extra>")
+    fig.update_layout(hovermode="x unified",hoverlabel=dict(bgcolor="white",font_color=INK,
+                                                           bordercolor="#cdd4db"))
     fig.update_xaxes(showgrid=False,type="category")
     fig.update_yaxes(rangemode="tozero", nticks=5)
     return fig
@@ -98,7 +107,8 @@ def scatter(d, field, colors):
             continue
         fig.add_scatter(
             mode="markers", x=g.x, y=g.y, text=g.index, customdata=g.n,
-            marker=dict(size=10 if highlighted else 7, opacity=1 if highlighted else .64,
+            marker=dict(size=11 if highlighted else 7, opacity=1 if highlighted else .64,
+                        symbol=[SYMBOLS[colors[n]] for n in g.index] if highlighted else "circle",
                         color=[colors.get(n,"#c88a5c") for n in g.index],
                         line=dict(width=.7,color="white")),
             hovertemplate="%{text}<br>Mean score  %{y:.1f}<br>" +

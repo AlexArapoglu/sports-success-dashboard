@@ -50,7 +50,12 @@ h2 {font-size:20px;font-weight:650;letter-spacing:-.35px}
 .scale {gap:7px;font-size:12px;font-weight:500;color:var(--muted)}
 .scale i {width:72px;height:8px;background:linear-gradient(to right,#faf1e7,#ebc8a9,#d78d59,#92421d)}
 #trend-caption {display:flex;gap:3px 14px;flex-wrap:wrap}
-#trend-caption span:before {content:"";display:inline-block;width:9px;height:9px;background:var(--color);border-radius:100%;margin-right:5px}
+#trend-caption span:before {content:"";display:inline-block;width:9px;height:9px;background:var(--color);margin-right:5px}
+#trend-caption .circle:before {border-radius:50%}
+#trend-caption .diamond:before {width:8px;height:8px;transform:rotate(45deg)}
+#trend-caption .triangle-up:before {width:11px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#trend-caption .cross:before,#trend-caption .x:before {width:10px;height:10px;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+#trend-caption .x:before {transform:rotate(45deg)}
 .plot {flex:1;min-height:0;width:100%}
 .plot .js-plotly-plot,.plot .plot-container {height:100%!important}
 #ranking .nsewdrag,#map .choroplethlayer path {cursor:pointer!important}
