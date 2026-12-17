@@ -3,13 +3,11 @@ import plotly.graph_objects as go
 import pandas as pd
 from analysis import standings, correlations, EVENTS
 
-INK = "#263341"
-BLUE = "#285988"
-GRID = "#e7eaed"
-PALETTE = [BLUE, "#333c47", "#7296b4", "#686f7b", "#173854", "#8c9197"]
-SYMBOLS = ["circle", "square", "diamond", "triangle-up", "cross", "x"]
-DASHES = ["solid", "dash", "dot", "longdash", "dashdot", "longdashdot"]
-SCALE = [[0, "#eef3f8"], [.25, "#c8d9e8"], [.55, "#88aac8"], [1, "#285988"]]
+INK = "#2d4056"
+BLUE = "#345f91"
+GRID = "#e6eaee"
+PALETTE = [BLUE, "#b96032", "#287d73", "#7d4bac", "#bc356a", "#82701b"]
+SCALE = [[0, "#ecf1f6"], [.25, "#b3cde4"], [.55, "#6693bc"], [1, "#284f7b"]]
 
 
 def base(fig, left=36, bottom=29):
@@ -42,7 +40,7 @@ def world(d, table, picked):
     if picked:
         fig.add_choropleth(locations=iso.reindex(picked), z=table.loc[picked,"score"],
                            text=picked, colorscale=SCALE, zmin=0,zmax=max(1,table.score.max()),
-                           marker_line_color="#162334",marker_line_width=2,showscale=False,
+                           marker_line_color="#e07b37",marker_line_width=2,showscale=False,
                            hovertemplate="%{text}<br>Index  %{z:.1f}<extra></extra>")
     base(fig, 1, 0)
     fig.update_layout(margin=dict(l=0,r=0,b=0,t=0))
@@ -66,10 +64,10 @@ def ranking(d, table, picked, colors):
     fig = go.Figure(go.Bar(
         x=t.score, y=t.index, orientation="h", text=t.score.map("{:.1f}".format),
         textposition="outside", textfont_size=12, cliponaxis=False,
-        marker_color=[colors.get(n, "#b5cadd") for n in t.index],
+        marker_color=[colors.get(n, "#a5bdd6") for n in t.index],
         customdata=details,hovertemplate="%{y}<br>Index  %{x:.2f}<br>%{customdata}<extra></extra>"))
     base(fig, max(86, 7*max(map(len,t.index))+10), 4)
-    fig.update_layout(bargap=.44)
+    fig.update_layout(bargap=.38)
     fig.update_yaxes(automargin=True, showgrid=False, ticks="outside", tickcolor="white")
     fig.update_xaxes(visible=False, range=[0, max(1,t.score.max())*1.22])
     return fig
@@ -78,10 +76,9 @@ def ranking(d, table, picked, colors):
 def trends(d, colors):
     fig = base(go.Figure(), 31, 26)
     series = pd.DataFrame({decade: standings(g).score for decade,g in d.groupby("decade")})
-    for i,(name,color) in enumerate(colors.items()):
+    for name,color in colors.items():
         fig.add_scatter(x=[f"{y}s" for y in series.columns], y=series.loc[name], name=name,
-                        mode="markers+lines", marker=dict(size=6.5, symbol=SYMBOLS[i]),
-                        line=dict(width=2.1, color=color, dash=DASHES[i]),
+                        mode="markers+lines", marker_size=6, line=dict(width=2.3,color=color),
                         hovertemplate=name+"<br>%{x} · %{y:.1f}<extra></extra>")
     fig.update_xaxes(showgrid=False,type="category")
     fig.update_yaxes(rangemode="tozero", nticks=5)
@@ -102,8 +99,7 @@ def scatter(d, field, colors):
         fig.add_scatter(
             mode="markers", x=g.x, y=g.y, text=g.index, customdata=g.n,
             marker=dict(size=10 if highlighted else 7, opacity=1 if highlighted else .64,
-                        symbol=[SYMBOLS[list(colors).index(n)] for n in g.index] if highlighted else "circle",
-                        color=[colors.get(n,"#7d9eba") for n in g.index],
+                        color=[colors.get(n,"#739ec5") for n in g.index],
                         line=dict(width=.7,color="white")),
             hovertemplate="%{text}<br>Mean score  %{y:.1f}<br>" +
                 ("GDP  $%{x:.3s}" if field=="gdp" else "Population  %{x:.3s}") +
@@ -122,13 +118,9 @@ def heatmap(table, picked):
     values = t.drop(columns="score")
     fig = go.Figure(go.Heatmap(
         x=values.columns, y=values.index, z=values.to_numpy(),
-        colorscale=SCALE, zmin=0, zmax=100, showscale=False,
-        xgap=2, ygap=2, hoverongaps=False,
+        colorscale=SCALE, zmin=0, zmax=max(1,values.max().max()), showscale=False,
+        xgap=2, ygap=2, texttemplate="%{z:.1f}", textfont_size=12, hoverongaps=False,
         hovertemplate="%{y} · %{x}<br>Index  %{z:.2f}<extra></extra>"))
-    for name,row in values.iterrows():
-        for event,value in row.dropna().items():
-            fig.add_annotation(x=event, y=name, text=f"{value:.1f}", showarrow=False,
-                               font=dict(size=12, color="#ffffff" if value >= 75 else "#102338"))
     base(fig, max(86, 7*max(map(len,t.index))+10), 6)
     fig.update_layout(margin_t=24)
     fig.update_yaxes(autorange="reversed",automargin=True,showgrid=False,

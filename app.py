@@ -9,7 +9,7 @@ from werkzeug.serving import make_server
 import charts
 from analysis import DATA, EVENTS, METRICS, ROOT, findings, score, standings
 
-app = Dash(__name__, title="Sporting success", assets_folder=str(ROOT / "assets"),
+app = Dash(__name__, title="Sporting Success", assets_folder=str(ROOT / "assets"),
            update_title=None, serve_locally=True)
 app.index_string = app.index_string.replace("<head>", '<head><link rel="preload" href="/assets/SourceSans3.ttf" as="font" type="font/ttf" crossorigin>')
 QUESTIONS, TABLES = findings(with_tables=True)
@@ -71,7 +71,7 @@ def methods():
 app.layout = html.Main([
     html.Header([
         html.Img(src="/assets/mark.svg", alt=""),
-        html.H1("Sporting success"), html.Div(id="scope",className="scope"),
+        html.H1("Sporting Success"), html.Div(id="scope",className="scope"),
         html.Div([html.Button("How it works", id="show-methods"),
                   html.Button("Research findings",id="show-findings",className="primary")],
                  className="actions")]),
@@ -187,7 +187,7 @@ if __name__ == "__main__":
     else:
         server = make_server("127.0.0.1",args.port,app.server,threaded=True)
         url = f"http://127.0.0.1:{server.server_port}/"
-        print(f"Sporting success is running at {url}\nClose this window or press Ctrl+C to quit.",flush=True)
+        print(f"Sporting Success is running at {url}\nClose this window or press Ctrl+C to quit.",flush=True)
         if not args.no_browser:
             Timer(.5, webbrowser.open, args=[url]).start()
         server.serve_forever()
